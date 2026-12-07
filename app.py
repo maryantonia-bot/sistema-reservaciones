@@ -1,7 +1,7 @@
 from flask import Flask, request, redirect, render_template_string
 import sqlite3
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 def conectar():
     return sqlite3.connect("reservaciones.db")
