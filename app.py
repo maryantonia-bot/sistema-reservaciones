@@ -139,5 +139,5 @@ def cancelar(id):
     conexion.close()
     return redirect("/")
 
-if __name__ == "__main"__:
+if __name__ == "__main__":
     app.run()
