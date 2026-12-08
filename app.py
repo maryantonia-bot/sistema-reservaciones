@@ -35,35 +35,41 @@ HTML = """
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema de Reservaciones</title>
+
 <style>
-* { 
-    box-sizing: border-box; 
+* {
+    box-sizing: border-box;
 }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #eef3f9;
     color: #243247;
 }
+
 header {
-    background: linear-gradient(120deg, #102b50, 
-#176b9b);
+    background: linear-gradient(120deg, #102b50, #176b9b);
     color: white;
     padding: 30px 15px;
     text-align: center;
 }
-header h1 { 
-    margin: 0 0 8px; 
+
+header h1 {
+    margin: 0 0 8px;
 }
-header p { 
-    margin: 0; color: 
-    #d9eafa; 
+
+header p {
+    margin: 0;
+    color: #d9eafa;
 }
+
 main {
     max-width: 1000px;
     margin: 30px auto;
     padding: 0 16px;
 }
+
 .card {
     background: white;
     padding: 25px;
@@ -71,20 +77,24 @@ main {
     border-radius: 15px;
     box-shadow: 0 5px 20px #152c4512;
 }
+
 h2 {
     color: #153b63;
     margin-top: 0;
 }
+
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
+
 label {
     display: block;
     font-weight: bold;
     margin-bottom: 7px;
 }
+
 input, select {
     width: 100%;
     padding: 12px;
@@ -93,6 +103,7 @@ input, select {
     background: white;
     font-size: 15px;
 }
+
 button {
     border: 0;
     border-radius: 8px;
@@ -100,6 +111,7 @@ button {
     cursor: pointer;
     font-weight: bold;
 }
+
 .guardar {
     width: 100%;
     margin-top: 20px;
@@ -107,24 +119,88 @@ button {
     color: white;
     font-size: 16px;
 }
-.guardar:hover { background: #104e76; }
+
+.guardar:hover {
+    background: #104e76;
+}
+
+.mapa-asientos {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.asiento {
+    background: #176bdb;
+    color: white;
+    min-height: 45px;
+}
+
+.asiento.ocupado {
+    background: #dc2626;
+    cursor: not-allowed;
+}
+
+.asiento.seleccionado {
+    background: #16a34a;
+}
+
+.leyenda {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.leyenda span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.azul { background: #176bdb; }
+.rojo { background: #dc2626; }
+.verde { background: #16a34a; }
+
+.pantalla {
+    background: #dce6f0;
+    color: #153b63;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
 }
+
 th, td {
     padding: 12px 9px;
     border-bottom: 1px solid #e5eaf0;
     text-align: left;
 }
+
 th {
     background: #eaf2f9;
     color: #153b63;
 }
+
 .cancelar {
     background: #fee2e2;
     color: #b42318;
 }
+
 .mensaje {
     padding: 12px;
     border-radius: 8px;
@@ -132,20 +208,35 @@ th {
     color: #075985;
     margin-bottom: 18px;
 }
+
 .vacio {
     color: #64748b;
     text-align: center;
     padding: 20px;
 }
+
 footer {
     text-align: center;
     padding: 25px;
     color: #64748b;
 }
+
 @media (max-width: 650px) {
-    .form-grid { grid-template-columns: 1fr; }
-    .tabla-contenedor { overflow-x: auto; }
-    table { min-width: 650px; }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-asientos {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tabla-contenedor {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
 }
 </style>
 </head>
@@ -157,7 +248,7 @@ footer {
 </header>
 
 <main>
-
+"""
 <section class="card">
     <h2>Nueva reservación</h2>
 
@@ -165,7 +256,7 @@ footer {
     <div class="mensaje">{{ mensaje }}</div>
     {% endif %}
 
-    <form method="POST" action="/registrar">
+    <form method="POST" action="/registrar" id="formulario">
         <div class="form-grid">
 
             <div>
@@ -175,22 +266,12 @@ footer {
 
             <div>
                 <label>Evento</label>
-                <input type="text" name="evento" required>
-            </div>
-
-            <div>
-                <label>Asiento</label>
-                <select name="asiento" required>
-                    <option value="">Seleccionar asiento</option>
-                    {% for asiento in asientos %}
-                    <option value="{{ asiento }}">{{ asiento }}</option>
-                    {% endfor %}
-                </select>
+                <input type="text" name="evento" id="evento" required>
             </div>
 
             <div>
                 <label>Horario</label>
-                <select name="horario" required>
+                <select name="horario" id="horario" required>
                     <option value="">Seleccionar horario</option>
                     <option>10:00 AM</option>
                     <option>1:00 PM</option>
@@ -200,7 +281,7 @@ footer {
 
             <div>
                 <label>Sala</label>
-                <select name="sala" required>
+                <select name="sala" id="sala" required>
                     <option value="">Seleccionar sala</option>
                     <option>Sala 1</option>
                     <option>Sala 2</option>
@@ -219,6 +300,32 @@ footer {
             </div>
 
         </div>
+
+        <h2 style="margin-top:25px;">Selecciona tu asiento</h2>
+
+        <div class="leyenda">
+            <span><i class="color azul"></i> Disponible</span>
+            <span><i class="color rojo"></i> Ocupado</span>
+            <span><i class="color verde"></i> Seleccionado</span>
+        </div>
+
+        <div class="pantalla">PANTALLA</div>
+
+        <div class="mapa-asientos">
+            {% for asiento in asientos %}
+            <button
+                type="button"
+                class="asiento"
+                data-asiento="{{ asiento }}"
+                onclick="seleccionarAsiento('{{ asiento }}')">
+                {{ asiento }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <input type="hidden" name="asiento" id="asiento" required>
+
+        <p id="seleccionTexto">No has seleccionado ningún asiento.</p>
 
         <button class="guardar" type="submit">
             Registrar reservación
@@ -271,10 +378,89 @@ footer {
 <footer>
     Sistema de Reservaciones | Proyecto escolar
 </footer>
+<script>
+const ocupaciones = {{ ocupaciones | tojson }};
+
+let asientoSeleccionado = "";
+
+function actualizarAsientos() {
+    const evento = document.getElementById("evento").value.trim();
+    const horario = document.getElementById("horario").value;
+    const sala = document.getElementById("sala").value;
+
+    asientoSeleccionado = "";
+    document.getElementById("asiento").value = "";
+    document.getElementById("seleccionTexto").textContent =
+        "No has seleccionado ningún asiento.";
+
+    document.querySelectorAll(".asiento").forEach(boton => {
+        const asiento = boton.dataset.asiento;
+
+        const ocupado = ocupaciones.some(r =>
+            r[0] === evento &&
+            r[1] === sala &&
+            r[2] === horario &&
+            r[3] === asiento
+        );
+
+        boton.classList.remove("ocupado", "seleccionado");
+        boton.disabled = !evento  !horario  !sala;
+
+        if (ocupado) {
+            boton.classList.add("ocupado");
+            boton.disabled = true;
+        }
+    });
+}
+
+function seleccionarAsiento(asiento) {
+    const boton = document.querySelector(
+        '[data-asiento="' + asiento + '"]'
+    );
+
+    if (!boton || boton.disabled) return;
+
+    document.querySelectorAll(".asiento").forEach(b => {
+        b.classList.remove("seleccionado");
+    });
+
+    boton.classList.add("seleccionado");
+
+    asientoSeleccionado = asiento;
+    document.getElementById("asiento").value = asiento;
+
+    document.getElementById("seleccionTexto").textContent =
+        "Asiento seleccionado: " + asiento;
+}
+
+document.getElementById("evento").addEventListener(
+    "input", actualizarAsientos
+);
+
+document.getElementById("horario").addEventListener(
+    "change", actualizarAsientos
+);
+
+document.getElementById("sala").addEventListener(
+    "change", actualizarAsientos
+);
+
+document.getElementById("formulario").addEventListener(
+    "submit", function(e) {
+        if (!asientoSeleccionado) {
+            e.preventDefault();
+            alert("Selecciona un asiento disponible.");
+        }
+    }
+);
+
+actualizarAsientos();
+</script>
 
 </body>
 </html>
 """
+
 
 def obtener_reservaciones():
     conexion = conectar()
@@ -284,20 +470,34 @@ def obtener_reservaciones():
     conexion.close()
     return datos
 
+
 @app.route("/")
 def inicio():
     mensaje = request.args.get("mensaje", "")
+
     asientos = [
         fila + str(numero)
         for fila in ["A", "B", "C", "D", "E"]
         for numero in range(1, 9)
     ]
+
+    conexion = conectar()
+    cursor = conexion.cursor()
+    cursor.execute("""
+        SELECT evento, sala, horario, asiento
+        FROM reservaciones
+    """)
+    ocupaciones = cursor.fetchall()
+    conexion.close()
+
     return render_template_string(
         HTML,
         reservaciones=obtener_reservaciones(),
         asientos=asientos,
+        ocupaciones=ocupaciones,
         mensaje=mensaje
     )
+
 
 @app.route("/registrar", methods=["POST"])
 def registrar():
@@ -333,9 +533,9 @@ def registrar():
 
     conexion.commit()
     conexion.close()
-
     return redirect("/?mensaje=Reservacion registrada correctamente")
-    
+
+
 @app.route("/cancelar/<int:id>", methods=["POST"])
 def cancelar(id):
     conexion = conectar()
@@ -343,10 +543,12 @@ def cancelar(id):
     cursor.execute("DELETE FROM reservaciones WHERE id = ?", (id,))
     conexion.commit()
     conexion.close()
+
     return redirect("/?mensaje=Reservacion cancelada correctamente")
 
-if __name__ == "__main__":
+
+if name == "__main__":
     app.run(
-        host="0.0.0.0", 
+        host="0.0.0.0",
         port=int(os.environ.get("PORT", 5000))
     )
