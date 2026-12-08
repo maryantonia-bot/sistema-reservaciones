@@ -403,7 +403,7 @@ function actualizarAsientos() {
         );
 
         boton.classList.remove("ocupado", "seleccionado");
-        boton.disabled = !evento  !horario  !sala;
+        boton.disabled = !(evento && horario && sala);
 
         if (ocupado) {
             boton.classList.add("ocupado");
