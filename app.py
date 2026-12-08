@@ -335,7 +335,8 @@ def registrar():
     conexion.close()
 
     return redirect("/?mensaje=Reservacion registrada correctamente")
-    @app.route("/cancelar/<int:id>", methods=["POST"])
+    
+@app.route("/cancelar/<int:id>", methods=["POST"])
 def cancelar(id):
     conexion = conectar()
     cursor = conexion.cursor()
