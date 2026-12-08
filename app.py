@@ -20,7 +20,8 @@ def crear_tabla():
             asiento TEXT,
             horario TEXT,
             sala TEXT,
-            metodo_pago TEXT
+            metodo_pago TEXT,
+            UNIQUE (evento, sala, horario, asiento)
         )
     """)
     conexion.commit()
