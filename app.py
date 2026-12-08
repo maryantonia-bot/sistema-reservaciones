@@ -248,7 +248,6 @@ footer {
 </header>
 
 <main>
-"""
 <section class="card">
     <h2>Nueva reservación</h2>
 
