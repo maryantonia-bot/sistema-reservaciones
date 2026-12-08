@@ -8,10 +8,11 @@ DB_NAME = "reservaciones.db"
 
 def conectar():
     return sqlite3.connect(DB_NAME)
-
+    
 def crear_tabla():
     conexion = conectar()
     cursor = conexion.cursor()
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS reservaciones (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,10 +25,17 @@ def crear_tabla():
             UNIQUE (evento, sala, horario, asiento)
         )
     """)
+
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS indice_asiento_unico
+        ON reservaciones (evento, sala, horario, asiento)
+    """)
+
     conexion.commit()
     conexion.close()
 
 crear_tabla()
+
 
 HTML = """
 <!DOCTYPE html>
